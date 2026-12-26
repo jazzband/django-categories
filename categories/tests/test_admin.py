@@ -67,6 +67,15 @@ class TestCategoryAdmin(TestCase):
         resp = self.client.get(url)
         self.assertEqual(resp.status_code, 200)
 
+    def test_changelist_shows_nav_sidebar(self):
+        self.client.force_login(self.superuser)
+        url = reverse("admin:categories_category_changelist")
+
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'id="nav-sidebar"')
+
     @override_settings(RELATION_MODELS=True)
     def test_addview_get(self):
         self.client.force_login(self.superuser)
