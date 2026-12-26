@@ -1,3 +1,4 @@
+from django.contrib import admin
 from django.contrib.auth.models import User
 from django.test import Client, TestCase
 from django.test.utils import override_settings
@@ -66,6 +67,14 @@ class TestCategoryAdmin(TestCase):
         url = reverse("admin:categories_category_changelist")
         resp = self.client.get(url)
         self.assertEqual(resp.status_code, 200)
+
+    def test_tree_editor_media_loads_jquery_before_tree_table(self):
+        media_paths = [script.path for script in admin.site._registry[Category].media._js]
+        jquery_init_index = next(index for index, path in enumerate(media_paths) if path.endswith("jquery.init.js"))
+        tree_table_index = next(
+            index for index, path in enumerate(media_paths) if path.endswith("jquery.treeTable.js")
+        )
+        self.assertLess(jquery_init_index, tree_table_index)
 
     @override_settings(RELATION_MODELS=True)
     def test_addview_get(self):

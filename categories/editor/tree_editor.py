@@ -3,6 +3,7 @@
 from typing import Any
 
 import django
+from django.conf import settings as django_settings
 from django.contrib import admin
 from django.contrib.admin.options import IncorrectLookupParameters
 from django.contrib.admin.views.main import ChangeList
@@ -111,9 +112,12 @@ class TreeEditor(admin.ModelAdmin):
 
     class Media:
         css = {"all": (settings.MEDIA_PATH + "jquery.treeTable.css",)}
-        js = []
-
-        js.extend((settings.MEDIA_PATH + "jquery.treeTable.js",))
+        extra = "" if django_settings.DEBUG else ".min"
+        js = [
+            "admin/js/vendor/jquery/jquery%s.js" % extra,
+            "admin/js/jquery.init.js",
+            settings.MEDIA_PATH + "jquery.treeTable.js",
+        ]
 
     def __init__(self, *args, **kwargs):
         super(TreeEditor, self).__init__(*args, **kwargs)
