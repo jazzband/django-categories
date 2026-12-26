@@ -69,12 +69,8 @@ class TestCategoryAdmin(TestCase):
         self.assertEqual(resp.status_code, 200)
 
     def test_tree_editor_media_loads_jquery_before_tree_table(self):
-        media_paths = [
-            script.path for script in admin.site._registry[Category].media._js
-        ]
-        jquery_init_index = next(
-            index for index, path in enumerate(media_paths) if path.endswith("jquery.init.js")
-        )
+        media_paths = [script.path for script in admin.site._registry[Category].media._js]
+        jquery_init_index = next(index for index, path in enumerate(media_paths) if path.endswith("jquery.init.js"))
         tree_table_index = next(
             index for index, path in enumerate(media_paths) if path.endswith("jquery.treeTable.js")
         )
